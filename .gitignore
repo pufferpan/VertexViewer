@@ -1,0 +1,50 @@
+# 构建产物
+build/
+dist/
+*.spec.bak
+*.pkg
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# 运行时数据（不进版本库的部分）
+exports/
+*.log
+*.tmp
+
+# 本机自备的游戏解包密钥（README-source.md 约定不随源码分发）
+work/AESKey1.json
+work/*.local.json
+
+# 游戏派生数据：图标库、中文名表、本地化表一律不进仓库
+# （显示名由 core/humanize.py 从代号生成，图标用占位块）
+work/icons.db
+work/names.json
+*.locres
+*.locres.bin
+*.ustbin
+
+# 调试截图 / 分析输出
+gs-shots/
+docs/_*.png
+
+# 独立构建目录与本机验证产物
+/build-*/
+/dist-*/
+/assets/animation/*
+!/assets/animation/*.txt
+!/assets/animation/CUE4Parse-Natives.dll
+!/assets/animation/Detex.dll
+!/assets/animation/libSkiaSharp.dll
+!/assets/animation/oodle-data-shared.dll
+!/assets/animation/zlib-ng2.dll
+/tools/animation_bridge/bin/
+/tools/animation_bridge/obj/
+/render/preview_*.png
+/work/*
+!/work/mesh_catalog.json
+!/work/pakinfo.json

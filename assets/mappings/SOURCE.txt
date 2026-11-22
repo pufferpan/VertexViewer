@@ -1,0 +1,4 @@
+Engine-5.3.usmap is the UE 5.3 Engine test fixture from UAssetAPI.
+https://github.com/atenfyr/UAssetAPI/blob/master/UAssetAPI.Tests/TestAssets/TestUE5_3/Engine/Engine.usmap
+SHA-256 1f40f62107671033b6f1c1e0cf269cc9b914e18f15d63599eeaddefece0b8db4
+License included in UAssetAPI-LICENSE.txt.
