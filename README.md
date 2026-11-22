@@ -2,12 +2,12 @@
 
 <img src="assets/about-vertexviewer.png" alt="VertexViewer 软件图标" width="96">
 
-VertexViewer 是一款 Windows 模型查看器，可以在本机浏览游戏资产、预览角色动作，把模型和骨骼动画导入 Blender 等工具
+VertexViewer 是一款在Windows平台的Uemodel模型查看器，可以在本机浏览游戏资产、预览角色动作，把模型和骨骼动画导入 Blender Ue等工具
 
 ## 开始使用
 
 1. 打开 VertexViewer，在首次向导中选择游戏或本地模型目录
-2. 为不同游戏建立独立档案，内置示例为《三角洲行动》
+2. 为不同游戏建立独立档案，内置示例为《Delta Force》
 3. 如果游戏数据需要 AESKey，按提示选择自己保管的密钥文件
 4. 在模型库选择模型，使用「导出 GLB」或长按模型，将文件拖到文件夹或支持导入的编辑器
 
@@ -34,6 +34,6 @@ py -3.12 -m venv .venv
 
 [源码与构建说明](README-source.md) · [GLB 导出](docs/GLB导出.md) · [发送到 Blender](docs/发送到Blender.md)
 
-本工具永久免费，仅供学习研究使用，请勿用于非法用途
+ ## 本工具永久免费，仅供学习研究使用，请勿用于非法用途
 
 [项目许可证](LICENSE)
