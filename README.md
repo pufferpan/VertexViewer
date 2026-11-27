@@ -1,5 +1,9 @@
 # VertexViewer
 
+仍在测试阶段哦，去 b 站关注我看群号哦
+
+[B 站主页 · 河豚潘喵](https://space.bilibili.com/430029253)
+
 <img src="assets/about-vertexviewer.png" alt="VertexViewer 软件图标" width="96">
 
 VertexViewer 是一款在Windows平台的Uemodel模型查看器，可以在本机浏览游戏资产、预览角色动作，把模型和骨骼动画导入 Blender Ue等工具
