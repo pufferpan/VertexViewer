@@ -1,0 +1,71 @@
+name: Publish verified prebuilt VertexViewer splash F8
+
+on:
+  push:
+    branches:
+      - release/arg-splash-f8-7
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-prebuilt-arg-splash-f8-7
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'pufferpan/VertexViewer' && github.ref == 'refs/heads/release/arg-splash-f8-7'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_REPO: pufferpan/VertexViewer
+    steps:
+      - name: Check out this release commit
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Reassemble and verify every local asset
+        id: verified
+        shell: bash
+        run: python3 verify_assets.py
+
+      - name: Prepare and verify a new draft release
+        if: steps.verified.outputs.phase == 'prepare'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag='v1.0-arg-terminal.7'
+          existing=$(gh api "repos/$GH_REPO/releases?per_page=100" --jq 'map(select(.tag_name == "v1.0-arg-terminal.7")) | length')
+          if [[ "$existing" != '0' ]]; then
+            echo 'Release already exists; refusing to overwrite or append assets.' >&2
+            exit 1
+          fi
+          mapfile -t assets < <(python3 -c 'import json; print("\n".join(a["path"] for a in json.load(open("release-assets.json", encoding="utf-8"))["assets"]))')
+          gh release create "$tag" "${assets[@]}" \
+            --repo "$GH_REPO" \
+            --draft \
+            --target "$GITHUB_SHA" \
+            --title 'VertexViewer 1.0 - ARG splash F8 .7' \
+            --notes-file release-notes.md
+          release_id=$(gh api "repos/$GH_REPO/releases?per_page=100" --jq '.[] | select(.tag_name == "v1.0-arg-terminal.7") | .id')
+          [[ "$release_id" =~ ^[0-9]+$ ]] || { echo 'Expected exactly one release ID.' >&2; exit 1; }
+          gh api "repos/$GH_REPO/releases/$release_id" > "$RUNNER_TEMP/release-metadata.json"
+          python3 verify_assets.py --remote "$RUNNER_TEMP/release-metadata.json"
+          echo 'Draft prepared and verified. It remains unpublished.'
+
+      - name: Verify the draft and publish it as latest
+        if: steps.verified.outputs.phase == 'publish'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          release_id=$(gh api "repos/$GH_REPO/releases?per_page=100" --jq '.[] | select(.tag_name == "v1.0-arg-terminal.7") | .id')
+          [[ "$release_id" =~ ^[0-9]+$ ]] || { echo 'Expected exactly one release ID.' >&2; exit 1; }
+          gh api "repos/$GH_REPO/releases/$release_id" > "$RUNNER_TEMP/release-metadata.json"
+          python3 verify_assets.py --remote "$RUNNER_TEMP/release-metadata.json"
+          gh api --method PATCH "repos/$GH_REPO/releases/$release_id" -F draft=false -f make_latest=true --jq '{id,tag_name,draft,html_url}'

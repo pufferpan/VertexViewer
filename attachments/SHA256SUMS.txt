@@ -1,0 +1,3 @@
+2519a8eedf7b54924ed9ce632121ec56998d7aafa8a1a547e65db731906cc87f  VertexViewer.exe
+106157eb602cb5e063c94c4c62c8fc709e862ae64a8d145fe61a2290f6173e83  recovery-source-build-receipt.json
+dabaa5804c14be9659b074c027282daaeb240dfae4a50a98289d04ff0fbd09d1  release-notes.md

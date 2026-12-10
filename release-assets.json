@@ -1,0 +1,30 @@
+{
+  "build": "1.0+2026-12-10.arg-recovery.7-splash-f8",
+  "tag": "v1.0-arg-terminal.7",
+  "assets": [
+    {
+      "name": "VertexViewer.exe",
+      "path": "out/VertexViewer.exe",
+      "sha256": "2519a8eedf7b54924ed9ce632121ec56998d7aafa8a1a547e65db731906cc87f",
+      "size": 237499474
+    },
+    {
+      "name": "recovery-source-build-receipt.json",
+      "path": "attachments/recovery-source-build-receipt.json",
+      "sha256": "106157eb602cb5e063c94c4c62c8fc709e862ae64a8d145fe61a2290f6173e83",
+      "size": 491119
+    },
+    {
+      "name": "release-notes.md",
+      "path": "attachments/release-notes.md",
+      "sha256": "dabaa5804c14be9659b074c027282daaeb240dfae4a50a98289d04ff0fbd09d1",
+      "size": 1750
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "path": "attachments/SHA256SUMS.txt",
+      "sha256": "0fb4ec570c18da2fabe19ac3ff7c11454c2956ae3a2529b50ffb46cc05ee8e9c",
+      "size": 270
+    }
+  ]
+}
